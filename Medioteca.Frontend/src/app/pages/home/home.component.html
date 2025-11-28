@@ -1,0 +1,61 @@
+<div class="container">
+    <h2>Búsqueda en la Medioteca</h2>
+
+    <div class="search-form">
+        <input 
+            type="text" 
+            placeholder="Buscar por título (Ej: Interstellar)" 
+            [(ngModel)]="terminoBusqueda" 
+            (keyup.enter)="buscarObras()">
+        
+        <select [(ngModel)]="tipoSeleccionado">
+            <option *ngFor="let tipo of tiposContenido" [value]="tipo.value">
+                {{ tipo.viewValue }}
+            </option>
+        </select>
+        
+        <button (click)="buscarObras()">Buscar</button>
+    </div>
+
+    <hr>
+    
+    <p *ngIf="cargando">Cargando obras...</p>
+    <p *ngIf="error" class="error-message">{{ error }}</p>
+
+    <div *ngIf="!cargando && !error" class="results-container">
+        <h3 *ngIf="obras.length > 0">Resultados encontrados ({{ obras.length }})</h3>
+        
+        <div *ngIf="obras.length > 0; else noResults" class="obra-list">
+            <div *ngFor="let obra of obras" class="obra-card">
+                <div class="obra-header">
+                    <a [routerLink]="['/detalle', obra.id]">
+                        <strong>{{ obra.titulo }}</strong>
+                    </a>
+                    <span class="obra-type">[{{ obra.tipo }}]</span>
+                </div>
+                <p>{{ obra.resumen.substring(0, 150) }}...</p>
+                <small>Publicado: {{ obra.fechaPublicacion | date: 'dd/MM/yyyy' }}</small>
+            </div>
+        </div>
+
+        <ng-template #noResults>
+            <div class="no-results">
+                <p>No se encontraron resultados para tu búsqueda.</p>
+                <p>Si eres socio, puedes <a [routerLink]="['/propuesta']">agregar una propuesta de obra</a>.</p>
+            </div>
+        </ng-template>
+    </div>
+</div>
+
+<style>
+/* Estilos básicos para claridad */
+.container { max-width: 900px; margin: 20px auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
+.search-form * { margin-right: 10px; padding: 8px; }
+.search-form button { background-color: #007bff; color: white; border: none; cursor: pointer; }
+.obra-list { margin-top: 20px; }
+.obra-card { border: 1px solid #eee; padding: 15px; margin-bottom: 10px; border-radius: 4px; }
+.obra-header { display: flex; justify-content: space-between; align-items: center; }
+.obra-type { background-color: #f1f1f1; padding: 2px 6px; border-radius: 3px; font-size: 0.8em; }
+.no-results { margin-top: 20px; padding: 15px; background-color: #f9f9f9; border: 1px dashed #ddd; }
+.error-message { color: red; font-weight: bold; }
+</style>

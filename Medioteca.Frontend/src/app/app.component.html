@@ -1,0 +1,90 @@
+<header class="navbar">
+    <a [routerLink]="['/home']" class="logo">MEDIOTECA</a>
+    
+    <div class="user-controls">
+        <ng-container *ngIf="authService.isLogged"> 
+            
+            <button 
+                class="btn btn-outline-light"
+                [routerLink]="['/propuesta']" 
+                >
+                Proponer Obra
+            </button>
+            
+            <button 
+                *ngIf="authService.currentUserRole === 'Administrador'"
+                class="btn btn-outline-warning"
+                [routerLink]="['/admin']"
+                >
+                Panel Admin
+            </button>
+
+            <span>
+                Bienvenido, {{ authService.currentUserRole }} (ID: {{ authService.currentUserId }})
+            </span>
+
+            <button class="btn btn-danger" (click)="authService.logout()">
+                Cerrar Sesión
+            </button>
+        </ng-container> 
+        </div>
+</header>
+
+<div class="main-content">
+    <router-outlet></router-outlet> 
+</div>
+
+<style>
+.navbar { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 15px 30px; 
+    background-color: #343a40; 
+    color: white; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.navbar .logo { 
+    color: white; 
+    text-decoration: none; 
+    font-size: 1.5em; 
+    font-weight: bold;
+}
+.navbar .user-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.navbar button {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+.main-content {
+    padding: 20px;
+}
+.btn {
+    border: 1px solid;
+    padding: 8px 15px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+.btn-outline-light {
+    background-color: transparent;
+    color: white;
+    border-color: white;
+}
+.btn-outline-warning {
+    background-color: transparent;
+    color: #ffc107;
+    border-color: #ffc107;
+}
+.btn-danger {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+}
+</style>

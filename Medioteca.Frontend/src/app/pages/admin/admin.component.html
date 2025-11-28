@@ -1,0 +1,86 @@
+<div class="admin-container">
+    <h2>Panel de Administración</h2>
+    <p>Funcionalidad exclusiva para deshabilitar o habilitar cuentas de Socios </p>
+
+    <div *ngIf="mensajeEstado" class="status-message">{{ mensajeEstado }}</div>
+    <div *ngIf="error" class="error-message">{{ error }}</div>
+
+    <table *ngIf="usuarios.length > 0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Rol</th>
+                <th>Estado</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let u of usuarios">
+                <td>{{ u.id }}</td>
+                <td>{{ u.nombre }}</td>
+                <td>{{ u.email }}</td>
+                <td><span class="role-tag" [class.admin]="u.rol === 'Administrador'">{{ u.rol }}</span></td>
+                <td>
+                    <span class="status-tag" [class.habilitado]="u.habilitado">
+                        {{ u.habilitado ? 'Habilitado' : 'Deshabilitado' }}
+                    </span>
+                </td>
+                        <td class="align-middle">
+            <ng-container *ngIf="!u.habilitado; else botonDeshabilitar">
+                <button 
+                    class="btn btn-success btn-sm" 
+                    (click)="habilitarUsuario(u.id)">
+                    Habilitar
+                </button>
+            </ng-container>
+            
+            <ng-template #botonDeshabilitar>
+                <button 
+                    *ngIf="u.id !== 101"
+                    class="btn btn-danger btn-sm" 
+                    (click)="deshabilitarUsuario(u.id)">
+                    Deshabilitar
+                </button>
+                <span *ngIf="u.id === 101" class="badge bg-secondary">
+                    Protegido
+                </span>
+            </ng-template>
+        </td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <p *ngIf="usuarios.length === 0 && !error">Cargando datos de usuarios...</p>
+
+    <a [routerLink]="['/']" class="back-button">← Volver a la Búsqueda</a>
+</div>
+
+<style>
+.admin-container { max-width: 900px; margin: 20px auto; padding: 20px; }
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+th { background-color: #f2f2f2; }
+.role-tag { padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 0.9em; }
+.role-tag.admin { background-color: #ffc107; color: #333; }
+.status-tag { padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 0.9em; }
+.status-tag.habilitado { background-color: #d4edda; color: #155724; }
+.status-tag:not(.habilitado) { background-color: #f8d7da; color: #721c24; }
+.status-message { background-color: #cce5ff; color: #004085; border: 1px solid #b8daff; padding: 10px; margin-bottom: 15px; border-radius: 4px; }
+button { 
+    background-color: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;
+}
+.action-disabled { 
+    background-color: #6c757d; cursor: not-allowed; 
+}
+.back-button { 
+    display: inline-block; 
+    margin-top: 20px; 
+    padding: 10px 15px; 
+    background-color: #f0f0f0; 
+    text-decoration: none; 
+    border-radius: 4px;
+    color: #333;
+}
+</style>

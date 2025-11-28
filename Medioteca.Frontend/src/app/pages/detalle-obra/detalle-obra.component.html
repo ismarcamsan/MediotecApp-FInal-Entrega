@@ -1,0 +1,40 @@
+<div class="container">
+    <div *ngIf="cargando">Cargando detalles de la obra...</div>
+    <div *ngIf="error" class="error-message">{{ error }}</div>
+
+    <div *ngIf="!cargando && obra" class="detalle-card">
+        <h1>{{ obra.titulo }} <span class="obra-type">[{{ obra.tipo }}]</span></h1>
+        
+        <p><strong>Resumen:</strong> {{ obra.resumen }}</p>
+        <p><strong>Fecha de Publicación:</strong> {{ obra.fechaPublicacion | date: 'dd/MM/yyyy' }}</p>
+        <hr>
+
+        <h3>Detalles Específicos</h3>
+        <div class="details-grid">
+            <div *ngFor="let detail of getSpecificDetails()">
+                <strong>{{ detail.label }}:</strong> {{ detail.value }}
+            </div>
+        </div>
+
+        <hr>
+        <a [routerLink]="['/']" class="back-button">← Volver a la Búsqueda</a>
+    </div>
+</div>
+
+<style>
+/* Estilos básicos para claridad */
+.container { max-width: 800px; margin: 20px auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
+.detalle-card h1 { border-bottom: 2px solid #007bff; padding-bottom: 10px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+.obra-type { background-color: #f1f1f1; padding: 4px 8px; border-radius: 4px; font-size: 0.6em; font-weight: normal; color: #333; }
+.details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+.error-message { color: red; font-weight: bold; }
+.back-button { 
+    display: inline-block; 
+    margin-top: 20px; 
+    padding: 10px 15px; 
+    background-color: #f0f0f0; 
+    text-decoration: none; 
+    border-radius: 4px;
+    color: #333;
+}
+</style>

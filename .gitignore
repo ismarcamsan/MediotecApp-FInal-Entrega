@@ -1,0 +1,15 @@
+
+# Ignorar carpetas de Angular/Node
+/Medioteca.Frontend/node_modules
+/Medioteca.Frontend/dist
+/Medioteca.Frontend/.angular/cache
+
+# Ignorar carpetas de C#/.NET Core
+/Medioteca.API/bin
+/Medioteca.API/obj
+
+# Ignorar logs y archivos de sistema
+**/*.log
+.vscode/
+Thumbs.db
+
